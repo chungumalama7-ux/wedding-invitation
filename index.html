@@ -24,6 +24,35 @@ h2,h3{color:#762d43;font-weight:normal}
 </head>
 <body>
 <header>WITH LOVE AND GRATITUDE</header>
+  
+<div style="padding:18px;background:#fffaf3">
+<button id="musicButton" onclick="toggleMusic()" style="background:#762d43;color:white;border:0;border-radius:25px;padding:12px 22px;font-size:16px">
+🎵 Play Our Love Melody
+</button>
+
+<audio id="loveMusic" loop>
+<source src="surprising_media-nostalgic-romance-piano-and-violin-358546.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<script>
+function toggleMusic(){
+var music=document.getElementById("loveMusic");
+var button=document.getElementById("musicButton");
+
+if(music.paused){
+music.play().then(function(){
+button.innerHTML="⏸ Pause Our Love Melody";
+}).catch(function(){
+alert("Please try playing the music again.");
+});
+}else{
+music.pause();
+button.innerHTML="🎵 Play Our Love Melody";
+}
+}
+</script>
+  
 <div class="hero">
 <p class="gold">TOGETHER WITH OUR FAMILIES</p>
 <h1>Malama &<br>Madalitso</h1>
