@@ -15,34 +15,48 @@ body {
   margin: 0;
   font-family: Georgia, serif;
   text-align: center;
-  color: #49252d;
+  color: #542f35;
+
+  /* NEW FULL-PAGE FLORAL BACKGROUND */
   background:
-    linear-gradient(rgba(35,22,22,.60),rgba(35,22,22,.60)),
-    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600')
+    linear-gradient(
+      rgba(255,248,235,.48),
+      rgba(255,248,235,.58)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800")
     center center / cover fixed;
 }
 
+/* HEADER AND FOOTER */
 header, footer {
-  background: rgba(65,31,42,.94);
-  color: #fff4e5;
+  background: rgba(76,43,48,.88);
+  color: #fff8e9;
   padding: 25px 15px;
   letter-spacing: 2px;
+  border-bottom: 1px solid #d5b77a;
 }
 
+footer {
+  border-top: 1px solid #d5b77a;
+  border-bottom: none;
+}
+
+/* HERO */
 .hero {
-  color: white;
+  color: #fffaf1;
   padding: 75px 18px;
-  background: rgba(35,22,22,.40);
+  background: rgba(72,42,45,.48);
+  text-shadow: 0 2px 8px rgba(0,0,0,.35);
 }
 
 .hero h1 {
   font-size: clamp(40px, 9vw, 60px);
   font-weight: normal;
-  color: #f5dfb0;
+  color: #f8e4b9;
 }
 
 .hero h2 {
-  color: #fff4e5;
+  color: #fff8e9;
   letter-spacing: 2px;
 }
 
@@ -57,15 +71,19 @@ header, footer {
   margin: 18px auto;
 }
 
+/* INVITATION SECTIONS */
 section {
   padding: 35px 20px;
   max-width: 700px;
   width: calc(100% - 28px);
-  margin: 22px auto;
-  background: rgba(255,250,243,.95);
-  border: 1px solid #e8d5b9;
+  margin: 25px auto;
+
+  /* Transparent ivory lets the background show through */
+  background: rgba(255,250,240,.82);
+  border: 1px solid rgba(204,171,117,.85);
   border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.16);
+  box-shadow: 0 8px 25px rgba(65,35,35,.17);
+  backdrop-filter: blur(3px);
 }
 
 section h2 {
@@ -74,12 +92,13 @@ section h2 {
 }
 
 section p {
-  color: #49252d;
+  color: #542f35;
   line-height: 1.7;
 }
 
+/* EVENT CARDS */
 .card {
-  background: #fff;
+  background: rgba(255,255,255,.88);
   border: 1px solid #eadbc8;
   border-radius: 14px;
   padding: 22px;
@@ -110,12 +129,13 @@ section p {
   background: #a47b43;
 }
 
+/* COUNTDOWN */
 .countdown-heading {
   color: #762d43;
 }
 
 .countdown-panel {
-  background: linear-gradient(145deg,#41242e,#6b3c46);
+  background: linear-gradient(145deg,#41242e,#79505a);
   padding: 25px 12px;
   border-radius: 18px;
   margin: 20px auto;
@@ -161,6 +181,7 @@ section p {
   font-style: italic;
 }
 
+/* SMALL PHONES */
 @media(max-width:360px) {
   #countdown {
     gap: 5px;
@@ -181,145 +202,143 @@ section p {
 
 <header>WITH LOVE AND GRATITUDE</header>
 
-<!-- Hidden background music -->
-<audio id="loveMusic" loop autoplay playsinline preload="auto">
+<!-- HIDDEN BACKGROUND MUSIC -->
+<audio id="loveMusic" autoplay loop playsinline preload="auto">
   <source src="surprising_media-nostalgic-romance-piano-and-violin-358546.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 var music = document.getElementById("loveMusic");
 
-// Attempt automatic background playback
+// Attempt automatic playback
 window.addEventListener("load", function() {
   music.play().catch(function() {
-    // Browser may require visitor interaction
+    // Some browsers require a visitor interaction
   });
 });
 
-// Try again after the visitor's first interaction
+// Retry after first visitor interaction if autoplay was blocked
 function startBackgroundMusic() {
   if (music.paused) {
     music.play().catch(function() {});
   }
 }
 
-document.addEventListener("click", startBackgroundMusic, { once: true });
-document.addEventListener("touchstart", startBackgroundMusic, { once: true });
+document.addEventListener("click", startBackgroundMusic, {once:true});
+document.addEventListener("touchstart", startBackgroundMusic, {once:true});
 </script>
 
 <div class="hero">
-<p class="gold">TOGETHER WITH OUR FAMILIES</p>
+  <p class="gold">TOGETHER WITH OUR FAMILIES</p>
 
-<h1>Malama &<br>Madalitso</h1>
+  <h1>Malama &<br>Madalitso</h1>
 
-<h2>A CELEBRATION OF LOVE</h2>
+  <h2>A CELEBRATION OF LOVE</h2>
 
-<div class="line"></div>
+  <div class="line"></div>
 
-<p>"And over all these virtues put on love."</p>
-<p class="gold">Colossians 3:14</p>
+  <p>"And over all these virtues put on love."</p>
+  <p class="gold">Colossians 3:14</p>
 </div>
 
 <section>
-<p>SATURDAY</p>
-<h2 style="font-size:32px">6 November 2027</h2>
-<div class="line"></div>
+  <p>SATURDAY</p>
+  <h2 style="font-size:32px">6 November 2027</h2>
+  <div class="line"></div>
 
-<p>
-With joyful hearts, we invite you to celebrate
-our special day as we begin a beautiful journey together.
-</p>
+  <p>
+    With joyful hearts, we invite you to celebrate
+    our special day as we begin a beautiful journey together.
+  </p>
 </section>
 
 <section>
-<h2>The Celebration</h2>
-<div class="line"></div>
+  <h2>The Celebration</h2>
+  <div class="line"></div>
 
-<div class="card">
-<h3>Church Blessings</h3>
-<p class="gold">09:00 HOURS</p>
-<p>The Living Way Bible Church premises</p>
-<p>Lusaka West, Zambia</p>
+  <div class="card">
+    <h3>Church Blessings</h3>
+    <p class="gold">09:00 HOURS</p>
+    <p>The Living Way Bible Church premises</p>
+    <p>Lusaka West, Zambia</p>
 
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Living+Way+Bible+Church+Lusaka+West+Zambia">
-View Location
-</a>
-</div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Living+Way+Bible+Church+Lusaka+West+Zambia">
+      View Location
+    </a>
+  </div>
 
-<div class="card">
-<h3>Kitchen Party</h3>
-<p class="gold">15:00 HOURS</p>
-<p>PHI, Pastor Flavien's place</p>
-<p>Lusaka, Zambia</p>
+  <div class="card">
+    <h3>Kitchen Party</h3>
+    <p class="gold">15:00 HOURS</p>
+    <p>PHI, Pastor Flavien's place</p>
+    <p>Lusaka, Zambia</p>
 
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=PHI+Lusaka+Zambia">
-View Location
-</a>
-</div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=PHI+Lusaka+Zambia">
+      View Location
+    </a>
+  </div>
 </section>
 
 <section>
-<h2 class="countdown-heading">Counting Down to Our Day</h2>
-<div class="line"></div>
+  <h2 class="countdown-heading">Counting Down to Our Day</h2>
+  <div class="line"></div>
 
-<div class="countdown-panel">
-<p>OUR FOREVER BEGINS IN</p>
+  <div class="countdown-panel">
+    <p>OUR FOREVER BEGINS IN</p>
 
-<div id="countdown">
+    <div id="countdown">
+      <div class="time-box">
+        <span id="days">---</span>
+        <small>DAYS</small>
+      </div>
 
-<div class="time-box">
-<span id="days">---</span>
-<small>DAYS</small>
-</div>
+      <div class="time-box">
+        <span id="hours">--</span>
+        <small>HOURS</small>
+      </div>
 
-<div class="time-box">
-<span id="hours">--</span>
-<small>HOURS</small>
-</div>
+      <div class="time-box">
+        <span id="minutes">--</span>
+        <small>MINUTES</small>
+      </div>
 
-<div class="time-box">
-<span id="minutes">--</span>
-<small>MINUTES</small>
-</div>
+      <div class="time-box">
+        <span id="seconds">--</span>
+        <small>SECONDS</small>
+      </div>
+    </div>
 
-<div class="time-box">
-<span id="seconds">--</span>
-<small>SECONDS</small>
-</div>
-
-</div>
-
-<p class="countdown-names">Malama & Madalitso ❤️</p>
-</div>
+    <p class="countdown-names">Malama & Madalitso ❤️</p>
+  </div>
 </section>
 
 <section>
-<h2>Kindly RSVP</h2>
-<div class="line"></div>
+  <h2>Kindly RSVP</h2>
+  <div class="line"></div>
 
-<div class="card">
-<h3>Mrs Jennipher Tembo</h3>
-<p>0971 816 862</p>
+  <div class="card">
+    <h3>Mrs Jennipher Tembo</h3>
+    <p>0971 816 862</p>
 
-<a class="btn goldbtn" href="https://wa.me/260971816862">
-WhatsApp RSVP
-</a>
-</div>
+    <a class="btn goldbtn" href="https://wa.me/260971816862">
+      WhatsApp RSVP
+    </a>
+  </div>
 
-<div class="card">
-<h3>Jessy Banda</h3>
-<p>0972 303 615</p>
+  <div class="card">
+    <h3>Jessy Banda</h3>
+    <p>0972 303 615</p>
 
-<a class="btn goldbtn" href="https://wa.me/260972303615">
-WhatsApp RSVP
-</a>
-</div>
+    <a class="btn goldbtn" href="https://wa.me/260972303615">
+      WhatsApp RSVP
+    </a>
+  </div>
 </section>
 
 <footer>
-<p>MADE WITH LOVE</p>
-<p>Malama & Madalitso</p>
-<p>We look forward to celebrating with you!</p>
+  <p>MADE WITH LOVE</p>
+  <p>Malama & Madalitso</p>
+  <p>We look forward to celebrating with you!</p>
 </footer>
 
 <script>
@@ -340,12 +359,9 @@ function updateCountdown() {
   var seconds = Math.floor((distance % 60000) / 1000);
 
   document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2,"0");
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
 }
 
 updateCountdown();
