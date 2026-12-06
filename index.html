@@ -16,8 +16,6 @@ body {
   font-family: Georgia, serif;
   text-align: center;
   color: #542f35;
-
-  /* NEW FULL-PAGE FLORAL BACKGROUND */
   background:
     linear-gradient(
       rgba(255,248,235,.48),
@@ -27,7 +25,6 @@ body {
     center center / cover fixed;
 }
 
-/* HEADER AND FOOTER */
 header, footer {
   background: rgba(76,43,48,.88);
   color: #fff8e9;
@@ -41,7 +38,6 @@ footer {
   border-bottom: none;
 }
 
-/* HERO */
 .hero {
   color: #fffaf1;
   padding: 75px 18px;
@@ -71,14 +67,11 @@ footer {
   margin: 18px auto;
 }
 
-/* INVITATION SECTIONS */
 section {
   padding: 35px 20px;
   max-width: 700px;
   width: calc(100% - 28px);
   margin: 25px auto;
-
-  /* Transparent ivory lets the background show through */
   background: rgba(255,250,240,.82);
   border: 1px solid rgba(204,171,117,.85);
   border-radius: 18px;
@@ -96,7 +89,6 @@ section p {
   line-height: 1.7;
 }
 
-/* EVENT CARDS */
 .card {
   background: rgba(255,255,255,.88);
   border: 1px solid #eadbc8;
@@ -129,7 +121,6 @@ section p {
   background: #a47b43;
 }
 
-/* COUNTDOWN */
 .countdown-heading {
   color: #762d43;
 }
@@ -181,7 +172,6 @@ section p {
   font-style: italic;
 }
 
-/* SMALL PHONES */
 @media(max-width:360px) {
   #countdown {
     gap: 5px;
@@ -202,22 +192,20 @@ section p {
 
 <header>WITH LOVE AND GRATITUDE</header>
 
-<!-- HIDDEN BACKGROUND MUSIC -->
+<!-- NEW HIDDEN ROMANTIC BACKGROUND MUSIC -->
 <audio id="loveMusic" autoplay loop playsinline preload="auto">
-  <source src="surprising_media-nostalgic-romance-piano-and-violin-358546.mp3" type="audio/mpeg">
+  <source src="maksymmalko-love-piano-music-romantic-wedding-violin-cello-background-intro-theme-287523.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 var music = document.getElementById("loveMusic");
 
-// Attempt automatic playback
 window.addEventListener("load", function() {
   music.play().catch(function() {
-    // Some browsers require a visitor interaction
+    // Browser may require visitor interaction
   });
 });
 
-// Retry after first visitor interaction if autoplay was blocked
 function startBackgroundMusic() {
   if (music.paused) {
     music.play().catch(function() {});
