@@ -13,46 +13,41 @@
 
 body {
   margin: 0;
-  background: #f5eee5;
-  color: #fff;
   font-family: Georgia, serif;
   text-align: center;
+  color: #49252d;
+  background:
+    linear-gradient(rgba(35,22,22,.60),rgba(35,22,22,.60)),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600')
+    center center / cover fixed;
 }
 
 header, footer {
-  background: rgba(65, 39, 34, 0.94);
+  background: rgba(65,31,42,.94);
   color: #fff4e5;
-  padding: 24px;
+  padding: 25px 15px;
+  letter-spacing: 2px;
 }
 
 .hero {
-  background:
-    linear-gradient(rgba(40,25,20,.48),rgba(40,25,20,.55)),
-    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600')
-    center/cover no-repeat;
   color: white;
   padding: 75px 18px;
+  background: rgba(35,22,22,.40);
 }
 
 .hero h1 {
-  font-size: clamp(38px, 9vw, 58px);
+  font-size: clamp(40px, 9vw, 60px);
   font-weight: normal;
   color: #f5dfb0;
 }
 
+.hero h2 {
+  color: #fff4e5;
+  letter-spacing: 2px;
+}
+
 .gold {
-  color: #e9c78b;
-}
-
-section {
-  padding: 38px 18px;
-  max-width: 700px;
-  margin: auto;
-}
-
-h2, h3 {
   color: #f0d5a0;
-  font-weight: normal;
 }
 
 .line {
@@ -62,17 +57,43 @@ h2, h3 {
   margin: 18px auto;
 }
 
-.card {
-  background: rgba(255,255,255,.94);
+section {
+  padding: 35px 20px;
+  max-width: 700px;
+  width: calc(100% - 28px);
+  margin: 22px auto;
+  background: rgba(255,250,243,.95);
+  border: 1px solid #e8d5b9;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.16);
+}
+
+section h2 {
+  color: #762d43;
+  font-weight: normal;
+}
+
+section p {
   color: #49252d;
+  line-height: 1.7;
+}
+
+.card {
+  background: #fff;
   border: 1px solid #eadbc8;
-  border-radius: 15px;
+  border-radius: 14px;
   padding: 22px;
   margin: 18px auto;
 }
 
 .card h3 {
   color: #762d43;
+  font-weight: normal;
+}
+
+.card .gold {
+  color: #956c32;
+  font-weight: bold;
 }
 
 .btn {
@@ -86,48 +107,71 @@ h2, h3 {
 }
 
 .goldbtn {
-  background: #b28b53;
+  background: #a47b43;
+}
+
+.countdown-heading {
+  color: #762d43;
+}
+
+.countdown-panel {
+  background: linear-gradient(145deg,#41242e,#6b3c46);
+  padding: 25px 12px;
+  border-radius: 18px;
+  margin: 20px auto;
+  max-width: 540px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.countdown-panel p {
+  color: #f5dfb0;
 }
 
 #countdown {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  max-width: 540px;
-  margin: 25px auto;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+  margin: 22px auto;
 }
 
 .time-box {
-  background: rgba(255,255,255,.15);
+  background: rgba(255,255,255,.10);
   border: 1px solid #d6b56d;
-  border-radius: 14px;
-  padding: 17px 4px;
-  backdrop-filter: blur(8px);
+  border-radius: 13px;
+  padding: 16px 3px;
 }
 
 .time-box span {
   display: block;
-  font-size: clamp(23px, 6vw, 34px);
   color: #f5dfb0;
+  font-size: clamp(22px,6vw,34px);
   font-weight: bold;
 }
 
 .time-box small {
+  display: block;
   color: white;
   font-size: 10px;
   letter-spacing: 1px;
+  margin-top: 7px;
 }
 
-.countdown-heading {
-  color: #f5dfb0;
+.countdown-names {
+  color: #f5dfb0 !important;
+  font-style: italic;
 }
 
 @media(max-width:360px) {
   #countdown {
     gap: 5px;
   }
+
   .time-box {
     padding: 13px 2px;
+  }
+
+  .time-box small {
+    font-size: 8px;
   }
 }
 </style>
@@ -137,40 +181,41 @@ h2, h3 {
 
 <header>WITH LOVE AND GRATITUDE</header>
 
-<div style="padding:18px;background:#fffaf3">
-<button id="musicButton" onclick="toggleMusic()"
-style="background:#762d43;color:white;border:0;border-radius:25px;padding:12px 22px;font-size:16px">
-🎵 Play Our Love Melody
-</button>
-
-<audio id="loveMusic" loop>
-<source src="surprising_media-nostalgic-romance-piano-and-violin-358546.mp3" type="audio/mpeg">
+<!-- Hidden background music -->
+<audio id="loveMusic" loop autoplay playsinline preload="auto">
+  <source src="surprising_media-nostalgic-romance-piano-and-violin-358546.mp3" type="audio/mpeg">
 </audio>
-</div>
 
 <script>
-function toggleMusic(){
-  var music=document.getElementById("loveMusic");
-  var button=document.getElementById("musicButton");
+var music = document.getElementById("loveMusic");
 
-  if(music.paused){
-    music.play().then(function(){
-      button.innerHTML="⏸ Pause Our Love Melody";
-    }).catch(function(){
-      alert("Please try playing the music again.");
-    });
-  }else{
-    music.pause();
-    button.innerHTML="🎵 Play Our Love Melody";
+// Attempt automatic background playback
+window.addEventListener("load", function() {
+  music.play().catch(function() {
+    // Browser may require visitor interaction
+  });
+});
+
+// Try again after the visitor's first interaction
+function startBackgroundMusic() {
+  if (music.paused) {
+    music.play().catch(function() {});
   }
 }
+
+document.addEventListener("click", startBackgroundMusic, { once: true });
+document.addEventListener("touchstart", startBackgroundMusic, { once: true });
 </script>
 
 <div class="hero">
 <p class="gold">TOGETHER WITH OUR FAMILIES</p>
+
 <h1>Malama &<br>Madalitso</h1>
+
 <h2>A CELEBRATION OF LOVE</h2>
+
 <div class="line"></div>
+
 <p>"And over all these virtues put on love."</p>
 <p class="gold">Colossians 3:14</p>
 </div>
@@ -179,7 +224,11 @@ function toggleMusic(){
 <p>SATURDAY</p>
 <h2 style="font-size:32px">6 November 2027</h2>
 <div class="line"></div>
-<p>With joyful hearts, we invite you to celebrate our special day as we begin a beautiful journey together.</p>
+
+<p>
+With joyful hearts, we invite you to celebrate
+our special day as we begin a beautiful journey together.
+</p>
 </section>
 
 <section>
@@ -191,7 +240,10 @@ function toggleMusic(){
 <p class="gold">09:00 HOURS</p>
 <p>The Living Way Bible Church premises</p>
 <p>Lusaka West, Zambia</p>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Living+Way+Bible+Church+Lusaka+West+Zambia">View Location</a>
+
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Living+Way+Bible+Church+Lusaka+West+Zambia">
+View Location
+</a>
 </div>
 
 <div class="card">
@@ -199,23 +251,46 @@ function toggleMusic(){
 <p class="gold">15:00 HOURS</p>
 <p>PHI, Pastor Flavien's place</p>
 <p>Lusaka, Zambia</p>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=PHI+Lusaka+Zambia">View Location</a>
+
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=PHI+Lusaka+Zambia">
+View Location
+</a>
 </div>
 </section>
 
 <section>
 <h2 class="countdown-heading">Counting Down to Our Day</h2>
 <div class="line"></div>
-<p style="color:#f5dfb0">OUR FOREVER BEGINS IN</p>
+
+<div class="countdown-panel">
+<p>OUR FOREVER BEGINS IN</p>
 
 <div id="countdown">
-<div class="time-box"><span id="days">---</span><small>DAYS</small></div>
-<div class="time-box"><span id="hours">--</span><small>HOURS</small></div>
-<div class="time-box"><span id="minutes">--</span><small>MINUTES</small></div>
-<div class="time-box"><span id="seconds">--</span><small>SECONDS</small></div>
+
+<div class="time-box">
+<span id="days">---</span>
+<small>DAYS</small>
 </div>
 
-<p class="gold">Malama & Madalitso ❤️</p>
+<div class="time-box">
+<span id="hours">--</span>
+<small>HOURS</small>
+</div>
+
+<div class="time-box">
+<span id="minutes">--</span>
+<small>MINUTES</small>
+</div>
+
+<div class="time-box">
+<span id="seconds">--</span>
+<small>SECONDS</small>
+</div>
+
+</div>
+
+<p class="countdown-names">Malama & Madalitso ❤️</p>
+</div>
 </section>
 
 <section>
@@ -225,13 +300,19 @@ function toggleMusic(){
 <div class="card">
 <h3>Mrs Jennipher Tembo</h3>
 <p>0971 816 862</p>
-<a class="btn goldbtn" href="https://wa.me/260971816862">WhatsApp RSVP</a>
+
+<a class="btn goldbtn" href="https://wa.me/260971816862">
+WhatsApp RSVP
+</a>
 </div>
 
 <div class="card">
 <h3>Jessy Banda</h3>
 <p>0972 303 615</p>
-<a class="btn goldbtn" href="https://wa.me/260972303615">WhatsApp RSVP</a>
+
+<a class="btn goldbtn" href="https://wa.me/260972303615">
+WhatsApp RSVP
+</a>
 </div>
 </section>
 
@@ -242,25 +323,29 @@ function toggleMusic(){
 </footer>
 
 <script>
-function updateCountdown(){
-  var wedding=new Date("2027-11-06T09:00:00+02:00").getTime();
-  var now=new Date().getTime();
-  var distance=wedding-now;
+function updateCountdown() {
+  var wedding = new Date("2027-11-06T09:00:00+02:00").getTime();
+  var now = new Date().getTime();
+  var distance = wedding - now;
 
-  if(distance<=0){
-    document.getElementById("countdown").innerHTML="Our special day has arrived! ❤️";
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "Our special day has arrived! ❤️";
     return;
   }
 
-  var days=Math.floor(distance/86400000);
-  var hours=Math.floor((distance%86400000)/3600000);
-  var minutes=Math.floor((distance%3600000)/60000);
-  var seconds=Math.floor((distance%60000)/1000);
+  var days = Math.floor(distance / 86400000);
+  var hours = Math.floor((distance % 86400000) / 3600000);
+  var minutes = Math.floor((distance % 3600000) / 60000);
+  var seconds = Math.floor((distance % 60000) / 1000);
 
-  document.getElementById("days").textContent=days;
-  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2,"0");
 }
 
 updateCountdown();
