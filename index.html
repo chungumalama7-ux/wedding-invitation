@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Malama & Madalitso - A Celebration of Love</title>
+<title>Malama &amp; Madalitso - A Celebration of Love</title>
 
 <style>
 * {
@@ -17,12 +17,73 @@ body {
   text-align: center;
   color: #542f35;
   background:
-    linear-gradient(
-      rgba(255,248,235,.48),
-      rgba(255,248,235,.58)
-    ),
+    linear-gradient(rgba(255,248,235,.48),rgba(255,248,235,.58)),
     url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800")
     center center / cover fixed;
+}
+
+/* WELCOME SCREEN */
+#welcomeScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  color: #fff8e9;
+  background:
+    linear-gradient(rgba(55,29,36,.72),rgba(55,29,36,.78)),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800")
+    center center / cover;
+}
+
+.welcome-small {
+  color: #e9ce9c;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+#welcomeScreen h1 {
+  color: #f5dfb0;
+  font-size: clamp(38px,9vw,60px);
+  font-weight: normal;
+  margin: 20px 0 10px;
+}
+
+.welcome-line {
+  width: 75px;
+  height: 2px;
+  background: #d5b77a;
+  margin: 18px auto;
+}
+
+#welcomeScreen h2 {
+  font-weight: normal;
+  letter-spacing: 2px;
+  font-size: 19px;
+}
+
+#welcomeScreen p {
+  line-height: 1.8;
+}
+
+#welcomeScreen button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  border: 1px solid #e5c98f;
+  border-radius: 30px;
+  background: #a47b43;
+  color: white;
+  font-family: Georgia,serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+#welcomeScreen button:active {
+  transform: scale(.97);
 }
 
 header, footer {
@@ -190,41 +251,41 @@ section p {
 
 <body>
 
+<!-- WELCOME SCREEN -->
+<div id="welcomeScreen">
+  <p class="welcome-small">YOU ARE CORDIALLY INVITED TO</p>
+  <h1>Malama &amp; Madalitso</h1>
+  <div class="welcome-line"></div>
+  <h2>A Celebration of Love</h2>
+  <p>Saturday, 6 November 2027</p>
+  <button onclick="enterInvitation()">ENTER INVITATION</button>
+</div>
+
 <header>WITH LOVE AND GRATITUDE</header>
 
-<!-- NEW HIDDEN ROMANTIC BACKGROUND MUSIC -->
-<audio id="loveMusic" autoplay loop playsinline preload="auto">
+<!-- ROMANTIC BACKGROUND MUSIC -->
+<audio id="loveMusic" loop playsinline preload="auto">
   <source src="maksymmalko-love-piano-music-romantic-wedding-violin-cello-background-intro-theme-287523.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 var music = document.getElementById("loveMusic");
 
-window.addEventListener("load", function() {
-  music.play().catch(function() {
-    // Browser may require visitor interaction
-  });
-});
-
-function startBackgroundMusic() {
-  if (music.paused) {
-    music.play().catch(function() {});
-  }
+function enterInvitation() {
+  document.getElementById("welcomeScreen").style.display = "none";
+  music.play().catch(function() {});
 }
 
-document.addEventListener("click", startBackgroundMusic, {once:true});
-document.addEventListener("touchstart", startBackgroundMusic, {once:true});
+window.addEventListener("load", function() {
+  music.play().catch(function() {});
+});
 </script>
 
 <div class="hero">
   <p class="gold">TOGETHER WITH OUR FAMILIES</p>
-
-  <h1>Malama &<br>Madalitso</h1>
-
+  <h1>Malama &amp;<br>Madalitso</h1>
   <h2>A CELEBRATION OF LOVE</h2>
-
   <div class="line"></div>
-
   <p>"And over all these virtues put on love."</p>
   <p class="gold">Colossians 3:14</p>
 </div>
@@ -233,7 +294,6 @@ document.addEventListener("touchstart", startBackgroundMusic, {once:true});
   <p>SATURDAY</p>
   <h2 style="font-size:32px">6 November 2027</h2>
   <div class="line"></div>
-
   <p>
     With joyful hearts, we invite you to celebrate
     our special day as we begin a beautiful journey together.
@@ -249,7 +309,6 @@ document.addEventListener("touchstart", startBackgroundMusic, {once:true});
     <p class="gold">09:00 HOURS</p>
     <p>The Living Way Bible Church premises</p>
     <p>Lusaka West, Zambia</p>
-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=The+Living+Way+Bible+Church+Lusaka+West+Zambia">
       View Location
     </a>
@@ -260,7 +319,6 @@ document.addEventListener("touchstart", startBackgroundMusic, {once:true});
     <p class="gold">15:00 HOURS</p>
     <p>PHI, Pastor Flavien's place</p>
     <p>Lusaka, Zambia</p>
-
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=PHI+Lusaka+Zambia">
       View Location
     </a>
@@ -279,24 +337,21 @@ document.addEventListener("touchstart", startBackgroundMusic, {once:true});
         <span id="days">---</span>
         <small>DAYS</small>
       </div>
-
       <div class="time-box">
         <span id="hours">--</span>
         <small>HOURS</small>
       </div>
-
       <div class="time-box">
         <span id="minutes">--</span>
         <small>MINUTES</small>
       </div>
-
       <div class="time-box">
         <span id="seconds">--</span>
         <small>SECONDS</small>
       </div>
     </div>
 
-    <p class="countdown-names">Malama & Madalitso ❤️</p>
+    <p class="countdown-names">Malama &amp; Madalitso ❤️</p>
   </div>
 </section>
 
@@ -307,7 +362,6 @@ document.addEventListener("touchstart", startBackgroundMusic, {once:true});
   <div class="card">
     <h3>Mrs Jennipher Tembo</h3>
     <p>0971 816 862</p>
-
     <a class="btn goldbtn" href="https://wa.me/260971816862">
       WhatsApp RSVP
     </a>
@@ -316,7 +370,6 @@ document.addEventListener("touchstart", startBackgroundMusic, {once:true});
   <div class="card">
     <h3>Jessy Banda</h3>
     <p>0972 303 615</p>
-
     <a class="btn goldbtn" href="https://wa.me/260972303615">
       WhatsApp RSVP
     </a>
@@ -325,7 +378,7 @@ document.addEventListener("touchstart", startBackgroundMusic, {once:true});
 
 <footer>
   <p>MADE WITH LOVE</p>
-  <p>Malama & Madalitso</p>
+  <p>Malama &amp; Madalitso</p>
   <p>We look forward to celebrating with you!</p>
 </footer>
 
